@@ -14,6 +14,6 @@ workflows:
         - plan
 
     apply:
-  steps:
-    - apply
-    - run: ANSIBLE_PRIVATE_KEY_FILE=/var/lib/atlantis/.ssh/id_ed25519 ANSIBLE_CONFIG=../ansible/ansible.cfg ansible-playbook -i ../ansible/inventory/gcp.yml -u atlantis ../ansible/playbooks/main.yml
+      steps:
+        - apply
+        - run: ANSIBLE_PRIVATE_KEY_FILE=/var/lib/atlantis/.ssh/id_ed25519 ANSIBLE_CONFIG=../ansible/ansible.cfg ansible-playbook -i ../ansible/inventory/gcp.yml -u atlantis ../ansible/playbooks/main.yml
