@@ -1,0 +1,5 @@
+project_id   = "project-564c0edc-0d3a-4a57-879"
+region       = "asia-south1"
+zone         = "asia-south1-a"
+vm_name      = "nginx-ansible-vm"
+machine_type = "e2-micro"

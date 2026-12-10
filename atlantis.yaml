@@ -1,0 +1,19 @@
+
+version: 3
+
+projects:
+  - name: terraform-ansible-automation
+    dir: terraform
+    workflow: terraform-ansible
+
+workflows:
+  terraform-ansible:
+    plan:
+      steps:
+        - init
+        - plan
+
+    apply:
+      steps:
+        - apply
+        - run: ANSIBLE_CONFIG=../ansible/ansible.cfg ansible-playbook -i ../ansible/inventory/gcp.yml ../ansible/playbooks/main.yml

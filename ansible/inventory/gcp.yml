@@ -1,0 +1,18 @@
+plugin: google.cloud.gcp_compute
+
+projects:
+  - project-564c0edc-0d3a-4a57-879
+
+auth_kind: application
+
+hostnames:
+  - name
+
+filters:
+  - name eq nginx-.*
+
+compose:
+  ansible_host: networkInterfaces[0].accessConfigs[0].natIP
+
+groups:
+  nginx_servers: name.startswith("nginx-")
