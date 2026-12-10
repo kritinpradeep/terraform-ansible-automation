@@ -5,6 +5,10 @@ resource "google_compute_instance" "nginx_vm" {
 
   tags = ["allow-http"]
 
+  metadata = {
+  ssh-keys = "atlantis:${trimspace(file("/var/lib/atlantis/.ssh/id_ed25519.pub"))}"
+}
+
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
